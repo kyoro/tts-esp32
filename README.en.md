@@ -1,5 +1,7 @@
 # tts-esp32 — three sisters that speak Japanese on an ESP32 alone
 
+> 🏠 **all three** ・ 🫘 [mame](https://github.com/kyoro/mame-tts-esp32/blob/main/README.en.md) (expressive) ・ 🍚 [kome](https://github.com/kyoro/kome-tts-esp32/blob/main/README.en.md) (balanced) ・ 🌾 [awa](https://github.com/kyoro/awa-tts-esp32/blob/main/README.en.md) (smallest)
+
 The guide to three libraries that turn Japanese text into speech inside an ESP32, without a network or a speech chip. They differ in size; choose the one that fits.
 
 **[▶ Listen to the three voices](https://kyoro.github.io/tts-esp32/)** | [Demo](demo/README.md#english) | [日本語](README.md)

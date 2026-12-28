@@ -1,5 +1,7 @@
 # tts-esp32 — ESP32 だけで話す、日本語音声合成の3姉妹
 
+> 🏠 **総合案内（このページ）** ・ 🫘 [mame](https://github.com/kyoro/mame-tts-esp32)（表現力） ・ 🍚 [kome](https://github.com/kyoro/kome-tts-esp32)（バランス） ・ 🌾 [awa](https://github.com/kyoro/awa-tts-esp32)（最小）
+
 ESP32 の中だけで、漢字かな交じりの日本語を声にするライブラリ集の案内所です。ネットワークも、専用の音声チップも要りません。大きさの違う3つから、作りたいものに合わせて選べます。
 
 **[▶ 3つの声を聴き比べる](https://kyoro.github.io/tts-esp32/)** | [選び方](docs/choose.md) | [比較とベンチマーク](docs/compare.md) | [デモを動かす](demo/README.md) | [開発の経緯](docs/story.md) | [English](README.en.md)
