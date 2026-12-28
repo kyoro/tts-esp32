@@ -19,7 +19,7 @@ struct Panel_ILI9341 : public lgfx::Panel_LCD {
     static constexpr uint8_t commands[] = {
         0xC0, 1, 0x23, 0xC1, 1, 0x10,              // power
         0xC5, 2, 0x3E, 0x28, 0xC7, 1, 0x86,        // VCOM
-        0xB1, 2, 0x00, 0x13, 0xB6, 2, 0x08, 0x82,  // frame rate, scan direction
+        0xB1, 2, 0x00, 0x13, 0xB6, 2, 0x08, 0xC2,  // frame rate, scan direction: 0x82 would mirror the picture
         0x11, 0 + CMD_INIT_DELAY, 120,             // leave sleep
         0x29, 0 + CMD_INIT_DELAY, 20,              // display on
         0xFF, 0xFF};
@@ -46,7 +46,7 @@ class Display : public lgfx::LGFX_Device {
     light_.config(l); panel_.setLight(&light_);
     auto t = touch_.config();
     t.x_max = 239; t.y_max = 319; t.i2c_port = 0; t.i2c_addr = kTouch; t.pin_sda = kSda; t.pin_scl = kScl; t.freq = 400000;
-    t.offset_rotation = 2;  // the touch panel is mounted the other way up than the display
+    t.offset_rotation = 2;  // the same as the display
     touch_.config(t); panel_.setTouch(&touch_);
     setPanel(&panel_);
   }
