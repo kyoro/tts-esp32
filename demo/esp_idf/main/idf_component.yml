@@ -1,0 +1,13 @@
+dependencies:
+  idf: ">=5.3"
+  mame-tts-esp32:
+    git: https://github.com/kyoro/mame-tts-esp32.git
+    version: v1.1.0
+  kome-tts-esp32:
+    git: https://github.com/kyoro/kome-tts-esp32.git
+    version: v1.1.0
+  awa-tts-esp32:
+    git: https://github.com/kyoro/awa-tts-esp32.git
+    version: v1.1.0
+  m5stack/m5gfx: "0.3.2"
+  m5stack/m5unified: "0.3.2"

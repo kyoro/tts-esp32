@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tts-esp32：ESP32 だけで話す、日本語音声合成の3姉妹</title>
+<meta name="description" content="ESP32 の中だけで日本語を話すライブラリ、mame・kome・awa の声を聴き比べて選べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tts-esp32：ESP32 だけで話す、日本語音声合成の3姉妹">
+<meta property="og:description" content="mame・kome・awa。大きさの違う3つの声を聴き比べて選べます。">
+<meta property="og:url" content="https://kyoro.github.io/tts-esp32/">
+<meta property="og:image" content="https://kyoro.github.io/tts-esp32/images/screens.png">
+<style>
+  :root { --back: #fbfaf6; --text: #23281f; --soft: #5c6356; --line: #dcdccf; --card: #fff; --link: #33691e; --mame: #7cb342; --kome: #b9ad8f; --awa: #e0a526; }
+  @media (prefers-color-scheme: dark) { :root { --back: #101820; --text: #f1f3f4; --soft: #a9b6c1; --line: #2b3946; --card: #18232d; --link: #a5d66f; --mame: #8cc84b; --kome: #f4f0e6; --awa: #f2c14e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--text); line-height: 1.8; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 56px; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.4; margin: 0 0 8px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 12px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  blockquote { margin: 0 0 16px; padding: 8px 16px; border-left: 4px solid var(--line); color: var(--soft); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0; font-size: 1.25rem; }
+  .card p { margin: 4px 0 10px; }
+  .card ul { margin: 0 0 12px; padding-left: 1.2em; color: var(--soft); font-size: .93rem; }
+  audio { display: block; width: 100%; margin: 2px 0 10px; }
+  label { font-size: .88rem; color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 480px; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  small, .note { color: var(--soft); font-size: .88rem; }
+  img { max-width: 100%; height: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ESP32 だけで話す、<br>日本語音声合成の3姉妹</h1>
+  <p>漢字かな交じりの文を、ネットワークなしで声にします。大きさの違う3つから選べます。</p>
+  <nav>
+    <a href="https://github.com/kyoro/tts-esp32">GitHub</a>
+    <a href="https://github.com/kyoro/tts-esp32/blob/main/docs/choose.md">選び方</a>
+    <a href="https://github.com/kyoro/tts-esp32/blob/main/docs/compare.md">比較とベンチマーク</a>
+    <a href="https://github.com/kyoro/tts-esp32/blob/main/demo/README.md">デモを動かす</a>
+    <a href="https://github.com/kyoro/tts-esp32/blob/main/README.en.md" lang="en">English</a>
+  </nav>
+
+  <h2>聴き比べる</h2>
+  <blockquote>こんにちは。この日本語はこの小さなマイコンで生成しています。Hello world.</blockquote>
+  <div class="cards">
+    <section class="card" style="--c:var(--mame)">
+      <h3>🫘 mame</h3>
+      <p>表現力。声を選べて、英語も話す</p>
+      <label for="a1">女性の声（mio）</label><audio id="a1" controls preload="none" src="audio/mame.m4a"></audio>
+      <label for="a2">男性の声（yamato）</label><audio id="a2" controls preload="none" src="audio/mame-yamato.m4a"></audio>
+      <ul><li>フラッシュ 709 KB、RAM 269 KB</li><li>1秒の声を 0.54 秒で作る</li></ul>
+      <a href="https://github.com/kyoro/mame-tts-esp32">mame-tts-esp32 を使う</a>
+    </section>
+    <section class="card" style="--c:var(--kome)">
+      <h3>🍚 kome</h3>
+      <p>バランス。<b>迷ったらここから</b></p>
+      <label for="a3">いちばん大きい声（kome、64 KB）</label><audio id="a3" controls preload="none" src="audio/kome.m4a"></audio>
+      <label for="a4">いちばん小さい声（kome-min、18 KB）</label><audio id="a4" controls preload="none" src="audio/kome-min.m4a"></audio>
+      <ul><li>フラッシュ 326〜474 KB、RAM 89〜226 KB</li><li>1秒の声を 0.46〜0.53 秒で作る</li></ul>
+      <a href="https://github.com/kyoro/kome-tts-esp32">kome-tts-esp32 を使う</a>
+    </section>
+    <section class="card" style="--c:var(--awa)">
+      <h3>🌾 awa</h3>
+      <p>最小・最速。空きの少ない機器に</p>
+      <label for="a5">2 KB の声</label><audio id="a5" controls preload="none" src="audio/awa.m4a"></audio>
+      <ul><li>フラッシュ 39 KB、RAM 27 KB</li><li>1秒の声を 0.31 秒で作る</li></ul>
+      <a href="https://github.com/kyoro/awa-tts-esp32">awa-tts-esp32 を使う</a>
+    </section>
+  </div>
+  <p class="note" style="margin-top:12px">音声は、各ライブラリの 1.1.0 をパソコンで動かして作り、AAC に圧縮したものです。スピーカーを通した録音ではないので、実機ではスピーカーの音になります。awa は「生成」の読みを1語登録しています。大きさと時間は ESP32-S3 での測定値です。</p>
+
+  <h2>チップごとの速さ</h2>
+  <p>1秒の声を作るのにかかる時間です。1秒未満なら、話しながら作って間に合います。</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">チップ</th><th scope="col">mame</th><th scope="col">kome</th><th scope="col">kome-min</th><th scope="col">awa</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32-P4</td><td>0.30 秒</td><td>0.30 秒</td><td>0.21 秒</td><td>0.16 秒</td></tr>
+      <tr><td>ESP32-S3</td><td>0.54 秒</td><td>0.53 秒</td><td>0.38 秒</td><td>0.31 秒</td></tr>
+      <tr><td>ESP32（無印）</td><td>0.94 秒</td><td>0.92 秒</td><td>0.52 秒</td><td>0.33 秒</td></tr>
+      <tr><td>ESP32-C3</td><td><b>1.47 秒</b></td><td><b>1.15 秒</b></td><td>0.64 秒</td><td>0.56 秒</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">太字は間に合わない組み合わせです。先に全部作ってから鳴らせば使えます。</p>
+
+  <h2>1台で3つを試す</h2>
+  <p>画面付きのボードで、3つの声を切り替えられるデモがあります。Arduino と ESP-IDF の両方で書いています。</p>
+  <p><img src="images/screens.png" width="752" height="320" alt="デモの画面。mame、kome、awa を選んだところ"></p>
+  <p><a href="https://github.com/kyoro/tts-esp32/blob/main/demo/README.md">対応ボードと動かし方</a></p>
+
+  <h2>源流と謝辞</h2>
+  <p>声も読みも、先人の成果です。移植元の <a href="https://github.com/shunmoridev/mame-tts">mame-tts</a>（shunmoridev さん）、<a href="https://github.com/satoru-net/kome-tts">kome-tts</a>（satorunet さん）、<a href="https://github.com/sizumita/awa-tts">awa-tts</a>（sizumita さん）、そしてその土台の <a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> をはじめ、<a href="https://github.com/kyoro/tts-esp32/blob/main/docs/story.md#源流の系譜">すべての作者の皆さん</a>に感謝します。</p>
+  <small>3姉妹は非公式の移植版で、移植元の作者が作成・承認・サポートするものではありません。Apache License 2.0、Copyright 2026 Kyosuke Inoue</small>
+</main>
+</body>
+</html>

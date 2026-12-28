@@ -1,0 +1,82 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  files:
+    name: Files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: The shared files are the same for Arduino and ESP-IDF
+        run: for f in app board screen voices; do cmp demo/arduino/ThreeVoices/$f.h demo/esp_idf/main/$f.h; done
+      - name: Links between the files
+        run: python3 tools/check_links.py
+
+  platformio:
+    name: Arduino (${{ matrix.env }})
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd_s3, m5_core, m5_core2, m5_cores3, m5_cardputer, m5_tab5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install https://github.com/pioarduino/platformio-core/archive/refs/tags/v6.2.2.zip
+      - run: pio run -d demo/arduino -e ${{ matrix.env }}
+
+  arduino-cli:
+    name: arduino-cli (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: FNK0104B, fqbn: 'esp32:esp32:esp32s3:PartitionScheme=huge_app,PSRAM=opi,CDCOnBoot=cdc'}
+          - {name: Core, fqbn: 'esp32:esp32:m5stack_core:PartitionScheme=huge_app'}
+          - {name: Cardputer, fqbn: 'esp32:esp32:m5stack_cardputer:PartitionScheme=huge_app'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli config init
+          arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli config set library.enable_unsafe_install true
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.12
+          arduino-cli lib install M5GFX@0.3.2 M5Unified@0.3.2
+          for r in mame kome awa; do arduino-cli lib install --git-url https://github.com/kyoro/$r-tts-esp32.git#v1.1.0; done
+      - run: arduino-cli compile -b "${{ matrix.fqbn }}" demo/arduino/ThreeVoices
+
+  esp-idf:
+    name: ESP-IDF (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: FNK0104B, target: esp32s3, defaults: 'sdkconfig.defaults'}
+          - {name: CoreS3 and Cardputer, target: esp32s3, defaults: 'sdkconfig.defaults;sdkconfig.quad'}
+          - {name: Core and Core2, target: esp32, defaults: 'sdkconfig.defaults'}
+          - {name: Tab5, target: esp32p4, defaults: 'sdkconfig.defaults'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.7
+          target: ${{ matrix.target }}
+          path: demo/esp_idf
+          command: idf.py -DSDKCONFIG_DEFAULTS="${{ matrix.defaults }}" build

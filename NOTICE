@@ -1,0 +1,42 @@
+tts-esp32
+Copyright 2026 Kyosuke Inoue
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This repository holds a guide and a demo. The speech synthesis is in three libraries,
+which the demo downloads when it is built. They are unofficial ports, not made, endorsed
+or supported by the authors of the projects they come from. Whoever distributes a
+firmware with the demo has to pass on their LICENSE, NOTICE and LICENSES, too:
+
+- mame-tts-esp32, https://github.com/kyoro/mame-tts-esp32, Apache License 2.0
+  A port of mame-tts, https://github.com/shunmoridev/mame-tts, Copyright 2026 shunmoridev
+- kome-tts-esp32, https://github.com/kyoro/kome-tts-esp32, Apache License 2.0
+  A port of kome-tts, https://github.com/satoru-net/kome-tts, by satorunet
+- awa-tts-esp32, https://github.com/kyoro/awa-tts-esp32, Apache License 2.0
+  A port of awa-tts, https://github.com/sizumita/awa-tts, Copyright 2026 awa-tts contributors
+
+docs/audio/ was made by these libraries, version 1.1.0, with their unchanged models.
+
+----------------------------------------------------------------------
+M5Unified and M5GFX
+https://github.com/m5stack/M5Unified, https://github.com/m5stack/M5GFX
+Copyright (c) M5Stack. MIT License. M5GFX contains LovyanGFX by lovyan03 (FreeBSD License)
+and other parts, listed in its README.
+
+Downloaded when the demo is built. Not included here.
+
+----------------------------------------------------------------------
+IPA Font
+Copyright (c) Information-technology Promotion Agency, Japan (IPA), 2003-2019
+IPA Font License Agreement v1.0
+
+The demo shows its text with a converted version that M5GFX contains, with the licence,
+in src/lgfx/Fonts/IPA/. docs/images/screens.png shows it. Not included here.
+
+----------------------------------------------------------------------
+Espressif es8311 driver
+https://github.com/espressif/esp-bsp
+Copyright Espressif Systems (Shanghai) CO LTD. Apache License 2.0
+
+The codec settings in board.h follow the register values of this driver. Its code is
+not included.
